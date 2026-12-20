@@ -26,8 +26,6 @@ import bisect, json, os, sys, time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-RES = os.path.join(ROOT, 'data', 'results')
 sys.path.insert(0, HERE)
 import client_float_all as cfa
 
@@ -245,9 +243,9 @@ def main():
                 print(row, flush=True)
     out = dict(ns=NS, gamma=GAMMA, k=K, seeds=SEEDS, projections=2,
                search='deterministic', tolerance_scale='broadcast_list', rows=rows)
-    with open(os.path.join(RES, 'algebraic_decoy_recovery_results.json'), 'w') as f:
+    with open(os.path.join(HERE, 'algebraic_decoy_recovery_results.json'), 'w') as f:
         json.dump(out, f, indent=1)
-    print('wrote algebraic_decoy_recovery_results.json')
+    print('wrote', os.path.join(HERE, 'algebraic_decoy_recovery_results.json'))
 
 
 if __name__ == '__main__':
